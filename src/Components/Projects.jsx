@@ -1,5 +1,4 @@
-import ProjectDemo1 from "https://drive.google.com/file/d/1mi6vdEqDge2TQ2Lg17pv5rRcowLd9iwq/view?usp=sharing";
-import ProjectDemo2 from "https://drive.google.com/file/d/1S-rGxGDu1RFay-108Xb2VGzH5cQog6kM/view?usp=sharing";
+
 import { useState } from "react";
 export default function Projects() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +15,7 @@ export default function Projects() {
           <div className="project-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300">
             <div className="h-48 bg-gray-200 flex items-center justify-center">
                <video
-                src={ProjectDemo2}
+                src="https://res.cloudinary.com/dqqnggodu/video/upload/v1768284564/Airbnb_cn26hn.mp4"
                 autoPlay
                 loop
                 muted
@@ -39,7 +38,7 @@ export default function Projects() {
 
             {/* Large Video */}
             <video
-              src={ProjectDemo2}
+              src="https://res.cloudinary.com/dqqnggodu/video/upload/v1768284564/Airbnb_cn26hn.mp4"
               controls
               autoPlay
               className="w-full h-auto rounded-lg shadow-lg"
@@ -102,7 +101,7 @@ export default function Projects() {
           <div className="project-card bg-white rounded-lg overflow-hidden shadow-md transition-all duration-300">
             <div className=" h-48 bg-gray-200 flex items-center justify-center">
                             <video
-                src={ProjectDemo1}
+                src="https://res.cloudinary.com/dqqnggodu/video/upload/v1768283365/LocalLink_ey12nz.mp4"
                 autoPlay
                 loop
                 muted
@@ -124,7 +123,7 @@ export default function Projects() {
 
             {/* Large Video */}
             <video
-              src={ProjectDemo1}
+              src="https://res.cloudinary.com/dqqnggodu/video/upload/v1768284564/Airbnb_cn26hn.mp4"
               controls
               autoPlay
               className="w-full h-auto rounded-lg shadow-lg"
