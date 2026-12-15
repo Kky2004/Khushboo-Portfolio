@@ -1,3 +1,154 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ---------- Design tokens (RGB triplets so Tailwind can apply opacity) ---------- */
+@layer base {
+  /* Light theme (opt-in via the toggle) */
+  :root {
+    --bg: 245 247 251; /* #f5f7fb page */
+    --alt: 234 238 247; /* #eaeef7 alternate sections */
+    --surface: 255 255 255; /* #ffffff cards */
+    --line: 214 220 235; /* #d6dceb borders */
+    --fg: 20 26 46; /* #141a2e main text */
+    --muted: 75 86 117; /* #4b5675 secondary text */
+    --accent: 109 40 217; /* #6d28d9 violet-700 */
+    --accent-hover: 91 33 182; /* #5b21b6 violet-800 */
+    --accent-fg: 255 255 255; /* white on accent: 7.1:1 */
+    --success: 21 128 61;
+    --danger: 185 28 28;
+    color-scheme: light;
+  }
+
+  /* Dark theme (default) – lighter navy blue with one violet accent */
+  .dark {
+    --bg: 27 36 56; /* #1b2438 page */
+    --alt: 33 44 67; /* #212c43 alternate sections */
+    --surface: 38 50 76; /* #26324c cards */
+    --line: 54 69 106; /* #36456a borders */
+    --fg: 232 236 246; /* #e8ecf6 main text */
+    --muted: 163 173 200; /* #a3adc8 secondary text */
+    --accent: 167 139 250; /* #a78bfa violet-400 */
+    --accent-hover: 196 181 253; /* #c4b5fd violet-300 – button hover */
+    --accent-fg: 20 26 46; /* #141a2e text on accent: 6.3:1 */
+    --success: 134 239 172;
+    --danger: 252 165 165;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Offset in-page anchor jumps for the sticky navbar */
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- Reusable component classes ---------- */
+@layer components {
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-accent/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold
+      transition duration-200 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-accent-fg hover:bg-accent-hover;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-fg hover:border-accent;
+  }
+
+  .btn-sm {
+    @apply px-3.5 py-2 text-xs;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-lg border border-line bg-alt px-3 py-1.5 text-sm text-fg;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-md border border-accent/50 px-2 py-0.5 text-xs font-medium text-accent;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-transparent
+      text-muted transition hover:border-accent hover:text-accent;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-line bg-bg px-4 py-3 text-sm text-fg placeholder:text-muted
+      transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+
+  .kicker {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.2em] text-accent;
+  }
+}
+
+/* ---------- Background texture ---------- */
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(rgb(var(--line) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / 0.35) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(100deg, rgb(var(--fg)) 10%, rgb(var(--accent)) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

@@ -1,19 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Khushboo Portfolio</title>
+    <title>Khushboo Kumari · Full-Stack & AI Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Khushboo Kumari, a final-year B.Tech ECE student at MIT ADT University (CGPA 9.33) building full-stack web apps (MERN, FastAPI) and applied-AI systems (RAG, LangGraph, LLMs)."
+    />
+    <meta name="author" content="Khushboo Kumari" />
+    <meta name="theme-color" content="#1b2438" />
+    <!-- Apply the saved theme before first paint (dark by default) -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "light") {
+            document.documentElement.classList.remove("dark");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f5f7fb");
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="canonical" href="__SITE_URL__/" />
 
-    <link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Khushboo Kumari" />
+    <meta property="og:title" content="Khushboo Kumari · Full-Stack & AI Engineer" />
+    <meta
+      property="og:description"
+      content="Full-stack web apps and applied-AI systems: MERN, FastAPI, RAG, LangGraph, LLMs."
+    />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Khushboo Kumari, Full-Stack & AI Engineer" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Khushboo Kumari · Full-Stack & AI Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack web apps and applied-AI systems: MERN, FastAPI, RAG, LangGraph, LLMs."
+    />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.jpg" />
 
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Khushboo Kumari, Full-Stack & AI Engineer. Please enable JavaScript to view this portfolio.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

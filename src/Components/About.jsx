@@ -1,83 +1,90 @@
+import { FiBookOpen, FiCpu, FiLayers, FiMapPin } from "react-icons/fi";
+import { profile } from "../data/profile";
+import Reveal from "./ui/Reveal";
+import { Section, SectionHeading } from "./ui/Section";
+
+const focus = [
+  {
+    icon: FiLayers,
+    title: "Full-stack engineering",
+    text: "MERN and FastAPI apps with auth, payments, maps and clean REST APIs.",
+  },
+  {
+    icon: FiCpu,
+    title: "Applied AI",
+    text: "RAG pipelines, LangGraph agents and computer vision that solve real problems.",
+  },
+];
+
 export default function About() {
+  const { education } = profile;
   return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-center bg-white"
-    >
-      <div className="container mx-auto px-4 pt-4 mb-6">
-       <h1 className="text-4xl md:text-5xl font-bold  text-center">
-            About <span className="gradient-text">Me</span>
-          </h1>
-        <div className="w-20 h-1 bg-blue-600 mx-auto mb-10"></div>
+    <Section id="about" aria-labelledby="about-title">
+      <SectionHeading
+        id="about-title"
+        index="01"
+        kicker="About"
+        title="Engineer who ships both the product and the model."
+      />
 
-        <div className="flex flex-col  items-center justify-center space-y-8">
-          <div className=" w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10">
-            <div className="mb-10">
-              <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                Who am I?
-              </h3>
-              <p className="text-gray-600 mb-4">
-                I'm a <b>FULL Stack Developer </b> and a 3rd-year{" "}
-                <b>Electronics and Computer Engineering student </b> at MIT ADT
-                University, Pune.
-                <br /> I enjoy building responsive, scalable, user-friendly web
-                applications that solve real-world problems, With hands-on
-                experience in{" "}
-                <b>MongoDB, Express.js, React.js, and Node.js. </b> <br />
-                Strong foundation in
-                <b> HTML, CSS, and JavaScript, REST APIs.</b>
-              </p>
-              <p className="text-gray-600 mb-6">
-                I’ve worked on several personal and academic projects that have
-                sharpened my skills in both{" "}
-                <b>front-end and back-end development.</b>
-                <br /> I'm constantly learning and experimenting with new tools
-                and technologies to stay ahead in the fast-evolving world of web
-                development.
-              </p>
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <Reveal className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
+          <p>
+            I&apos;m a <strong className="font-semibold text-fg">final-year B.Tech student</strong>{" "}
+            in Electronics &amp; Computer Engineering at{" "}
+            <strong className="font-semibold text-fg">{education.institute}</strong>{" "}
+            ({education.period}), with a CGPA of{" "}
+            <strong className="font-semibold text-fg">{education.cgpa}</strong>.
+          </p>
+          <p>
+            My focus sits where <span className="text-fg">full-stack development</span> meets{" "}
+            <span className="text-fg">applied AI</span>. I&apos;ve built service marketplaces with
+            Razorpay and Google Maps, a price-intelligence platform on FastAPI and Supabase, and a
+            CCTV analytics system that reached Round 2 of the Purplle Tech Challenge 2026.
+          </p>
+          <p>
+            I sharpen my fundamentals through competitive programming in Java and like to work
+            test-first. I care about readable code that holds up in production.
+          </p>
 
-              {/* Education & Certifications */}
-              <div>
-                <h2 className="text-2xl font-semibold mb-4">Education</h2>
-                <div className="grid md:grid-cols-1 ">
-                  <div className="bg-gray-50 p-6 rounded-xl">
-                    <h3 className="text-xl font-medium mb-2">
-                      B.Tech in Electronics and Computer Engineering
-                    </h3>
-                    <p className="text-gray-700">
-                      MIT ADT University,Pune <br />
-                      2023 to 2027
-                    </p>
-                  </div>
-                </div>
-              </div>
+          <ul className="grid gap-4 pt-4 sm:grid-cols-2">
+            {focus.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="card p-5">
+                <Icon aria-hidden="true" className="text-xl text-accent" />
+                <h3 className="mt-3 text-base font-semibold text-fg">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.1} className="card h-fit p-6 sm:p-8">
+          <p className="kicker flex items-center gap-2">
+            <FiBookOpen aria-hidden="true" /> Education
+          </p>
+          <h3 className="mt-4 text-xl font-semibold">{education.degree}</h3>
+          <p className="mt-1 text-muted">{education.institute}</p>
+
+          <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-line pt-6">
+            <div>
+              <dt className="text-xs uppercase tracking-wider text-muted">Period</dt>
+              <dd className="mt-1 font-display font-semibold">{education.period}</dd>
             </div>
-          </div>
-
-          {/* <div>
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div>
-                <p className="font-semibold text-gray-800">Name:</p>
-                <p className="text-gray-600">Khushboo Kumari</p>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-800">Email:</p>
-                <p className="text-gray-600">
-                  khushbookumari18082004@gmail.com
-                </p>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-800">Location:</p>
-                <p className="text-gray-600">Pune,Maharashtra</p>
-              </div>
-              <div>
-                <p className="font-semibold text-gray-800">Availability:</p>
-                <p className="text-green-600">Open to opportunities</p>
-              </div>
+            <div>
+              <dt className="text-xs uppercase tracking-wider text-muted">CGPA</dt>
+              <dd className="mt-1 font-display text-2xl font-bold text-accent">
+                {education.cgpa}
+              </dd>
             </div>
-          </div> */}
-        </div>
+            <div className="col-span-2">
+              <dt className="text-xs uppercase tracking-wider text-muted">Based in</dt>
+              <dd className="mt-1 flex items-center gap-1.5 font-medium">
+                <FiMapPin aria-hidden="true" className="text-accent" /> {profile.location}
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }
