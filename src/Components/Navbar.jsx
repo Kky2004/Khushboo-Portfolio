@@ -91,14 +91,14 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <button
+          {/* <button
             type="button"
             onClick={toggle}
             className="icon-btn"
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
             <ThemeIcon aria-hidden="true" />
-          </button>
+          </button> */}
           <a
             href={profile.resume}
             download

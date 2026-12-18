@@ -12,7 +12,7 @@ const focus = [
   {
     icon: FiCpu,
     title: "Applied AI",
-    text: "RAG pipelines, LangGraph agents and computer vision that solve real problems.",
+    text: "RAG pipelines, LangGraph agents and AI/ML that solve real problems.",
   },
 ];
 
@@ -36,14 +36,14 @@ export default function About() {
             ({education.period}), with a CGPA of{" "}
             <strong className="font-semibold text-fg">{education.cgpa}</strong>.
           </p>
+         
           <p>
-            My focus sits where <span className="text-fg">full-stack development</span> meets{" "}
-            <span className="text-fg">applied AI</span>. I&apos;ve built service marketplaces with
-            Razorpay and Google Maps, a price-intelligence platform on FastAPI and Supabase, and a
-            CCTV analytics system that reached Round 2 of the Purplle Tech Challenge 2026.
+             My focus sits where <span className="text-fg">full-stack development</span> meets{" "}
+            <span className="text-fg">applied AI. </span>
+            My recent work includes a  <span className="text-fg">MERN </span> service marketplace with Razorpay payments, an autonomous web research agent built on LangGraph and Gemini, and a RAG-powered question paper generator that turns course material into structured exams. I also built SnapClass, a smart attendance system that automates check-ins with face recognition.
           </p>
           <p>
-            I sharpen my fundamentals through competitive programming in Java and like to work
+            I sharpen my fundamentals through DSA in Java and like to work
             test-first. I care about readable code that holds up in production.
           </p>
 

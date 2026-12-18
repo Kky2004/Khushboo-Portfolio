@@ -112,7 +112,7 @@ export default function Hero() {
               className="aspect-[4/5] w-full object-cover object-top"
             />
           </div>
-          <div className="card absolute -bottom-5 -left-3 flex items-center gap-3 px-4 py-3 sm:-left-8">
+          {/* <div className="card absolute -bottom-5 -left-3 flex items-center gap-3 px-4 py-3 sm:-left-8">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-alt font-display text-sm font-bold text-accent">
               {profile.education.cgpa}
             </span>
@@ -120,7 +120,7 @@ export default function Hero() {
               <span className="block font-semibold text-fg">CGPA · Final year</span>
               <span className="text-muted">MIT ADT University</span>
             </span>
-          </div>
+          </div> */}
         </motion.div>
       </div>
     </section>

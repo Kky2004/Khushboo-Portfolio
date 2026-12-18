@@ -11,7 +11,7 @@ export const profile = {
     "AI-ML Engineer",
   ],
   tagline:
-    "I build production-ready web apps and applied-AI systems, from MERN marketplaces to computer-vision analytics and LLM agents.",
+    "I build production-ready web apps and applied-AI systems, from MERN marketplaces to ML-powered analytics and LLM agents.",
   location: "Pune, India",
   photo: "/kk.jpg",
   resume: "/Khushboo_Kumari_Resume.pdf",
