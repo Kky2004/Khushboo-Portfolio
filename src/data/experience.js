@@ -11,6 +11,14 @@ export const timeline = [
       "Built an Event Ticket Booking System test-first in Node.js, Express, React and TypeScript, following red–green–refactor.",
   },
   {
+  type: "achievement",
+  date: "2026",
+  title: "IEEE Research Paper Publication – LocalLink",
+  org: "IEEE – ETFI 2026",
+  description:
+    "Co-authored and published a research paper on LocalLink, a MERN-based hyperlocal service marketplace, focusing on location based service providing and fairness-aware service provider matching.",
+  },
+  {
     type: "achievement",
     date: "Ongoing",
     title: "Competitive Programming in Java",
